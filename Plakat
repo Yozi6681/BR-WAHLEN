@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Betriebsratswahl – Unsere Kandidatinnen und Kandidaten</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style> 
+        :root {
+            --primary: #004b8d;
+            --primary-light: #e6f0fa;
+            --accent: #f4b000;
+            --text: #222222;
+            --muted: #666666;
+            --border-radius: 16px;
+            --shadow-soft: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--text);
+            background-color: #f5f7fb;
+            line-height: 1.5;
+        }
+
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--primary), #002b5c);
+            color: #ffffff;
+            padding: 24px 16px 32px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px 32px;
+        }
+
+        .logo-placeholder {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            border: 2px solid rgba(255,255,255,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 24px;
+            text-transform: uppercase;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .header-text {
+            flex: 1 1 240px;
+        }
+
+        .headline {
+            font-size: 26px;
+            font-weight: 700;
+            margin: 0 0 4px;
+        }
+
+        .subheadline {
+            font-size: 15px;
+            margin: 0 0 8px;
+            opacity: 0.9;
+        }
+
+        .meta {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.12);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        main {
+            flex: 1;
+            padding: 24px 16px 40px;
+        }
+
+        .content {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .intro-card {
+            background: #ffffff;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+            padding: 20px 20px 16px;
+            margin-bottom: 24px;
+        }
+
+        .intro-card h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .intro-card p {
+            margin: 0 0 6px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .intro-highlight {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .intro-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .candidate-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin: 0 0 12px;
+        }
+
+        .candidate-section-header h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .candidate-section-header span {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .candidate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .candidate-card {
+            background: #ffffff;
+            border-radius: var(--border-radius);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            border: 1px solid #e3e6ee;
+        }
+
+        .candidate-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.10);
+        }
+
+        .photo-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background: linear-gradient(135deg, #d6e2f5, #f3f6fb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .photo-placeholder {
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+            padding: 0 10px;
+        }
+
+        .photo-placeholder span {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .candidate-body {
+            padding: 12px 14px 12px;
+        }
+
+        .candidate-name {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0 0 4px;
+        }
+
+        .candidate-role {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0 0 4px;
+        }
+
+        .candidate-department {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        footer {
+            border-top: 1px solid #dde2ee;
+            padding: 12px 16px 18px;
+            font-size: 12px;
+            color: var(--muted);
+            background: #ffffff;
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px 12px 24px;
+            }
+
+            .headline {
+                font-size: 22px;
+            }
+
+            .intro-card {
+                padding: 16px 14px 12px;
+            }
+
+            .candidate-card {
+                border-radius: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="page-wrapper">
+
+    <!-- HEADERBEREICH -->
+    <header>
+        <div class="header-inner">
+            <div class="logo-placeholder">
+                <span>BR</span>
+            </div>
+
+            <div class="header-text">
+                <h1 class="headline">Betriebsratswahl – Wählt Liste 1 für eine Änderung</h1>
+                <p class="subheadline">
+                    Ihre Kandidatinnen und Kandidaten für eine starke Vertretung im Unternehmen.
+                </p>
+                <p class="meta">
+                    Wahltermin: <strong>23.12.2025 - 25.12.2025</strong> · Ort: <strong>T1B (Transfer/Schulungsraum) + T1C (OTS-Raum) </strong>
+		   </p> Briefwahl bitte per E-Mail beantragen : Wahlvorstand.fra@i-sec.com (Falls Ihr an den Tagen "off" habt) </p> Langzeitabwesende werden automatisch Wahlunterlagen erhalten
+                </p>
+                <div class="badge">
+                    <span>31 Kandidatinnen und Kandidaten</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="content">
+
+            <!-- EINLEITUNG -->
+            <section class="intro-card">
+                <h2>Für Transparenz, Mitbestimmung und ein faires Miteinander</h2>
+                <p>
+                    Auf dieser Seite stellen wir Ihnen die 31 Kolleginnen und Kollegen unserer Liste
+                    für die kommenden Betriebsratswahlen vor. Jede und jeder von ihnen bringt Erfahrung,
+                    Verantwortung und Engagement aus verschiedenen Bereichen unseres Unternehmens mit.
+                </p>
+                <p>
+                    Machen Sie sich ein eigenes Bild – und nutzen Sie Ihre Stimme für eine starke Interessenvertretung.
+                </p>
+
+                <div class="intro-highlight">
+                    <span class="intro-pill">Erfahrung aus unterschiedlichen Abteilungen</span>
+                    <span class="intro-pill">Transparente Kommunikation</span>
+                    <span class="intro-pill">Verantwortungsvoller Umgang mit Ihren Anliegen</span>
+                </div>
+            </section>
+
+            <!-- KANDIDATENÜBERSICHT -->
+            <section>
+                <div class="candidate-section-header">
+                    <h3>Unser Team für den Betriebsrat</h3>
+                    <span>Übersicht aller 31 Kandidatinnen und Kandidaten</span>
+                </div>
+
+                <div class="candidate-grid">
+
+
+				
+
+<!-- 4 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Abdülkerim Halat</p>
+                            <p class="candidate-role">Betriebsrat + LSKP</p>
+                            
+                        </div>
+                    </article>
+
+<!-- 5 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+<!-- 1 -->
+                    <article class="candidate-card">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span>Foto</span>
+                                <div>Hier Foto von Anna Becker einfügen</div>
+                            </div>
+                        </div>
+                        <div class="candidate-body">
+                            <p class="candidate-name">Anna Becker</p>
+                            <p class="candidate-role">Mitarbeiterin Kundenservice</p>
+                            <p class="candidate-department">Abteilung Kundenservice</p>
+                        </div>
+                    </article>
+
+
+
+
+
+
+
+
